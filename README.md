@@ -1,73 +1,76 @@
 # 🪙 Gold Rate AI – India
 
-### Real-Time Gold Rate Analysis, Machine Learning Prediction & Gemini AI Assistant
+### Real-Time Gold Rate Analysis | Machine Learning | Generative AI
 
-An end-to-end Data Science and Machine Learning project that collects international gold market data, converts it into indicative Indian gold values, performs historical analysis, compares machine learning models, and provides an AI-powered assistant using Google Gemini.
+An end-to-end Data Science project that analyzes international gold market data, calculates indicative Indian gold prices, performs historical data analysis, predicts gold prices using Machine Learning, and provides an AI-powered assistant using Google Gemini.
 
-**🚀 Live Application:** https://gold-rate-ai-india.streamlit.app/
-
-**💻 GitHub Repository:** https://github.com/GaddeRamesh5236/Gold-Rate-AI-India
+<p align="center">
+  <a href="https://gold-rate-ai-india.streamlit.app/"><strong>🚀 Live Application</strong></a> |
+  <a href="https://github.com/GaddeRamesh5236/Gold-Rate-AI-India"><strong>💻 GitHub Repository</strong></a>
+</p>
 
 ---
 
 ## 📌 Project Overview
 
-Gold Rate AI – India is an interactive Streamlit application designed to analyze gold market trends and estimate indicative gold values in Indian Rupees.
+Gold Rate AI – India is an interactive Streamlit dashboard designed to monitor, analyze, and estimate gold prices in India.
 
-The application uses COMEX gold futures and USD/INR exchange-rate data from Yahoo Finance to calculate estimated 24K, 22K and 18K gold values per gram.
+The application collects international gold futures and USD/INR exchange-rate data using Yahoo Finance. It converts the market data into indicative 24K, 22K, and 18K gold values per gram.
 
-It also integrates Machine Learning models for experimental forecasting and Google Gemini for AI-powered question answering.
+It also uses Machine Learning algorithms for experimental price forecasting and Google Gemini for intelligent gold-related question answering.
 
 ## ✨ Key Features
 
-### 1. Home Dashboard
-- Latest available indicative gold values.
-- 24K, 22K and 18K gold rates.
+### 1. 🏠 Home Dashboard
+- Current indicative gold prices.
+- 24K, 22K and 18K gold values.
 - USD/INR exchange rate.
-- Historical price changes.
-- Interactive gold price trend visualization.
+- Historical gold price trends.
+- Percentage change analysis.
 
-### 2. Live Gold Rates
-- Indicative gold values per gram.
-- Gold values per 10 grams.
-- Different gold purity calculations.
-- Downloadable market data CSV.
+### 2. 🪙 Live Gold Rates
+- Indicative gold prices per gram.
+- Gold prices per 10 grams.
+- Multiple gold purity calculations.
+- Market data visualization.
+- CSV data download.
 
-### 3. Historical Analysis
+### 3. 📊 Historical Price Analysis
 - Daily, weekly and monthly analysis.
 - Historical gold price trends.
+- Exploratory Data Analysis (EDA).
 - Statistical summaries.
-- Historical market data visualization.
+- Interactive charts.
 
-### 4. Machine Learning Prediction
-- Train and compare multiple regression models.
-- Model performance evaluation.
-- MAE, RMSE and R² comparison.
-- Experimental gold price forecasting.
-- Adjustable forecast horizon.
+### 4. 🤖 Machine Learning Prediction
+- Gold price forecasting.
+- Multiple regression algorithms.
+- Model performance comparison.
+- MAE, RMSE and R² evaluation.
+- Adjustable prediction periods.
 
-### 5. AI Gold Assistant
+### 5. 🧠 AI Gold Assistant
 - Google Gemini API integration.
 - Gold purity explanations.
-- Gold market analysis.
-- Project-related question answering.
-- Basic fallback responses when Gemini is not configured.
+- Gold market-related questions.
+- Project-aware responses.
+- Fallback responses when the Gemini API is unavailable.
 
-### 6. About Project
+### 6. ℹ️ About Project
 - Project architecture.
-- Gold price conversion methodology.
-- Data source information.
-- Important limitations.
+- Data sources.
+- Price calculation methodology.
+- Technical information and limitations.
 
 ---
 
-## 🛠️ Technologies Used
+## 🛠️ Technology Stack
 
 | Category | Technologies |
 |---|---|
 | Programming | Python |
 | Data Analysis | Pandas, NumPy |
-| Data Visualization | Plotly, Matplotlib |
+| Visualization | Plotly, Matplotlib |
 | Machine Learning | Scikit-learn, XGBoost |
 | Financial Data | Yahoo Finance, yfinance |
 | Generative AI | Google Gemini API |
@@ -76,39 +79,63 @@ It also integrates Machine Learning models for experimental forecasting and Goog
 | Version Control | Git, GitHub |
 | Deployment | Streamlit Community Cloud |
 
-## 📊 Gold Price Calculation
+---
 
-The application converts international gold prices into indicative Indian Rupee values.
+## 📸 Project Screenshots
 
-**24K Gold Price (INR per gram):**
+### Home Dashboard
+![Home Dashboard](screenshots/home_dashboard.png)
 
-`Gold USD per troy ounce × USD/INR ÷ 31.1034768`
+### Live Gold Rates
+![Live Gold Rates](screenshots/Live_Gold_Rate.png)
+
+### Historical Price Analysis
+![Historical Analysis](screenshots/Histrocial_Price_Analysis.png)
+
+### AI Gold Assistant
+![AI Gold Assistant](screenshots/AI_Gold_Assistant.png)
+
+### Machine Learning Prediction
+![ML Prediction](screenshots/ML%20Prediction/ML_Prediciton.png)
+
+---
+
+## 📈 Gold Price Calculation
+
+The application estimates Indian gold values using international gold futures and USD/INR exchange rates.
+
+**24K Gold Price:**
+
+`(Gold USD per troy ounce × USD/INR) / 31.1034768`
 
 **22K Gold:**
 
-`24K Gold Price × 22/24`
+`24K Gold Price × 22 / 24`
 
 **18K Gold:**
 
-`24K Gold Price × 18/24`
+`24K Gold Price × 18 / 24`
 
-These calculations estimate metal value and do not represent verified retail jewellery prices.
+These are indicative metal-value estimates, not verified retail jewellery prices.
+
+---
 
 ## 🤖 Machine Learning Models
 
-The project includes regression algorithms for gold price forecasting:
+The project uses the following regression algorithms:
 
-- Linear Regression
-- Decision Tree Regressor
-- Random Forest Regressor
-- Gradient Boosting Regressor
-- XGBoost Regressor (where available)
+1. Linear Regression
+2. Decision Tree Regressor
+3. Random Forest Regressor
+4. Gradient Boosting Regressor
+5. XGBoost Regressor (when available)
 
-Model performance is evaluated using:
+**Model evaluation metrics:**
+- MAE – Mean Absolute Error
+- RMSE – Root Mean Squared Error
+- R² – Coefficient of Determination
 
-- Mean Absolute Error (MAE)
-- Root Mean Squared Error (RMSE)
-- R² Score
+---
 
 ## 📁 Project Structure
 
@@ -121,7 +148,15 @@ Gold-Rate-AI-India/
 ├── .gitignore
 │
 ├── data/
-│   └── eda_charts/
+│   ├── eda_charts/
+│   └── market_data/
+│
+├── screenshots/
+│   ├── home_dashboard.png
+│   ├── Live_Gold_Rate.png
+│   ├── Histrocial_Price_Analysis.png
+│   ├── AI_Gold_Assistant.png
+│   └── ML Prediction/
 │
 └── src/
     ├── __init__.py
@@ -134,6 +169,8 @@ Gold-Rate-AI-India/
     └── preprocessing.py
 ```
 
+---
+
 ## ⚙️ Installation and Setup
 
 ### Step 1: Clone the repository
@@ -142,7 +179,7 @@ Gold-Rate-AI-India/
 git clone https://github.com/GaddeRamesh5236/Gold-Rate-AI-India.git
 ```
 
-### Step 2: Open the project directory
+### Step 2: Open the project
 
 ```bash
 cd Gold-Rate-AI-India
@@ -156,10 +193,10 @@ python -m venv .venv
 
 ### Step 4: Activate the environment
 
-Windows:
+Windows PowerShell:
 
-```bash
-.venv\Scripts\activate
+```powershell
+.\.venv\Scripts\Activate.ps1
 ```
 
 ### Step 5: Install dependencies
@@ -170,14 +207,18 @@ pip install -r requirements.txt
 
 ### Step 6: Configure Gemini API
 
-Create a `.env` file in the project root directory.
+Create a `.env` file in the project root:
 
 ```env
 GEMINI_API_KEY=your_actual_api_key
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-Never upload your `.env` file or API key to GitHub.
+Get your API key from Google AI Studio:
+
+https://aistudio.google.com/apikey
+
+**Security:** Never upload your `.env` file or API key to GitHub.
 
 ### Step 7: Run the application
 
@@ -185,33 +226,48 @@ Never upload your `.env` file or API key to GitHub.
 python -m streamlit run app.py
 ```
 
-Open the local application:
+Open:
 
-`http://localhost:8501`
+http://localhost:8501
 
-## 🌐 Deployment
+---
 
-This application is deployed using Streamlit Community Cloud.
+## 🌐 Live Deployment
 
-**Live Project:** https://gold-rate-ai-india.streamlit.app/
+The application is deployed using Streamlit Community Cloud.
+
+🚀 Live Demo: https://gold-rate-ai-india.streamlit.app/
+
+Deployment configuration:
+- GitHub repository connected.
+- Main branch: `main`.
+- Main file: `app.py`.
+- Dependencies: `requirements.txt`.
+- Gemini API key: configured through Streamlit Secrets.
+
+---
 
 ## ⚠️ Important Disclaimer
 
-- Gold values are indicative market-derived estimates.
-- Yahoo Finance data may be delayed or temporarily unavailable.
-- Rates exclude GST, making charges, local premiums and jeweller margins.
-- Machine Learning forecasts are experimental and are not guaranteed to predict future prices accurately.
-- This project is developed for educational and analytical purposes, not personalized investment advice.
+- Gold prices are indicative market-derived estimates.
+- Yahoo Finance market data may be delayed.
+- Prices exclude GST, making charges and local jewellery premiums.
+- Machine Learning predictions are experimental and are not guaranteed to be accurate.
+- This project is intended for educational and analytical purposes.
+
+---
 
 ## 🎯 Project Objectives
 
-- Develop an end-to-end Data Science application.
-- Understand financial market data collection.
-- Perform data cleaning and exploratory data analysis.
-- Apply Machine Learning regression algorithms.
-- Build interactive dashboards using Streamlit.
+- Build an end-to-end Data Science application.
+- Collect and process financial market data.
+- Perform data cleaning and EDA.
+- Develop Machine Learning forecasting models.
+- Create interactive dashboards using Streamlit.
 - Integrate Generative AI using Google Gemini.
-- Deploy a real-world Python application.
+- Deploy a Python application to the cloud.
+
+---
 
 ## 👨‍💻 Developer
 
@@ -219,7 +275,7 @@ This application is deployed using Streamlit Community Cloud.
 
 B.Tech – Computer Science and Engineering
 
-**Technical Interests:**
+Technical Interests:
 - Python Programming
 - Data Analytics
 - Data Science
@@ -227,10 +283,10 @@ B.Tech – Computer Science and Engineering
 - Generative AI
 - Data Visualization
 
-**GitHub:** https://github.com/GaddeRamesh5236
+GitHub: https://github.com/GaddeRamesh5236
 
 ---
 
-⭐ If you find this project interesting, consider starring the repository!
+⭐ If you find this project interesting, please consider starring the repository!
 
 **Thank you for visiting Gold Rate AI – India!**
