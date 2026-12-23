@@ -81,7 +81,7 @@ It also uses Machine Learning algorithms for experimental price forecasting and 
 
 ---
 
-## 📸 Project Screenshots
+## Project Screenshots
 
 ### Home Dashboard
 ![Home Dashboard](screenshots/home_dashboard.png)
@@ -90,7 +90,6 @@ It also uses Machine Learning algorithms for experimental price forecasting and 
 ![Live Gold Rates](screenshots/Live_Gold_Rate.png)
 
 ### Historical Price Analysis
-
 ![Historical Price Analysis](screenshots/Histrocial_Price_Analysis.png)
 
 ### AI Gold Assistant
