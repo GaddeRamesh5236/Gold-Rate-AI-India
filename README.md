@@ -1,97 +1,236 @@
-# Gold Rate AI – India
+# 🪙 Gold Rate AI – India
 
-A beginner-friendly Streamlit project for collecting market data, estimating indicative gold metal values in INR per gram, exploring historical trends, comparing regression models, and optionally asking a Gemini-powered assistant questions.
+### Real-Time Gold Rate Analysis, Machine Learning Prediction & Gemini AI Assistant
 
-## 1. What this project does
+An end-to-end Data Science and Machine Learning project that collects international gold market data, converts it into indicative Indian gold values, performs historical analysis, compares machine learning models, and provides an AI-powered assistant using Google Gemini.
 
-- Downloads daily COMEX gold futures (`GC=F`) and USD/INR (`USDINR=X`) data from Yahoo Finance.
-- Calculates an indicative 24K metal value per gram.
-- Estimates 22K and 18K values from purity ratios.
-- Shows historical charts and summary statistics.
-- Trains Linear Regression, Decision Tree, Random Forest and Gradient Boosting models. XGBoost is included when installed.
-- Forecasts up to 14 days recursively.
-- Supports Gemini assistant answers when an API key is configured.
+**🚀 Live Application:** https://gold-rate-ai-india.streamlit.app/
 
-## 2. Important price limitation
+**💻 GitHub Repository:** https://github.com/GaddeRamesh5236/Gold-Rate-AI-India
 
-This project does **not** provide an official retail gold rate for every Indian city. The calculated value is a market-derived estimate based on COMEX futures and USD/INR. It excludes GST, making charges, jeweller margins, local premiums and other fees. Yahoo Finance data may be delayed or unavailable. ML forecasts are educational experiments, not investment advice.
+---
 
-## 3. Windows setup (VS Code / PowerShell)
+## 📌 Project Overview
 
-Open the project folder in VS Code. In the terminal, run:
+Gold Rate AI – India is an interactive Streamlit application designed to analyze gold market trends and estimate indicative gold values in Indian Rupees.
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+The application uses COMEX gold futures and USD/INR exchange-rate data from Yahoo Finance to calculate estimated 24K, 22K and 18K gold values per gram.
 
-If PowerShell blocks activation, run this for the current terminal only:
+It also integrates Machine Learning models for experimental forecasting and Google Gemini for AI-powered question answering.
 
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
-```
+## ✨ Key Features
 
-Run the app:
+### 1. Home Dashboard
+- Latest available indicative gold values.
+- 24K, 22K and 18K gold rates.
+- USD/INR exchange rate.
+- Historical price changes.
+- Interactive gold price trend visualization.
 
-```powershell
-python -m streamlit run app.py
-```
+### 2. Live Gold Rates
+- Indicative gold values per gram.
+- Gold values per 10 grams.
+- Different gold purity calculations.
+- Downloadable market data CSV.
 
-## 4. Optional Gemini setup
+### 3. Historical Analysis
+- Daily, weekly and monthly analysis.
+- Historical gold price trends.
+- Statistical summaries.
+- Historical market data visualization.
 
-1. Copy `.env.example` to `.env`.
-2. Add your Gemini API key after `GEMINI_API_KEY=`.
-3. Restart Streamlit.
+### 4. Machine Learning Prediction
+- Train and compare multiple regression models.
+- Model performance evaluation.
+- MAE, RMSE and R² comparison.
+- Experimental gold price forecasting.
+- Adjustable forecast horizon.
 
-Without a key, the assistant displays a basic fallback explanation.
+### 5. AI Gold Assistant
+- Google Gemini API integration.
+- Gold purity explanations.
+- Gold market analysis.
+- Project-related question answering.
+- Basic fallback responses when Gemini is not configured.
 
-## 5. Run exploratory data analysis
+### 6. About Project
+- Project architecture.
+- Gold price conversion methodology.
+- Data source information.
+- Important limitations.
 
-```powershell
-python -m src.eda
-```
+---
 
-Charts are saved in `data/eda_charts/`.
+## 🛠️ Technologies Used
 
-## 6. Project structure
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Data Analysis | Pandas, NumPy |
+| Data Visualization | Plotly, Matplotlib |
+| Machine Learning | Scikit-learn, XGBoost |
+| Financial Data | Yahoo Finance, yfinance |
+| Generative AI | Google Gemini API |
+| Web Framework | Streamlit |
+| Environment | Python dotenv |
+| Version Control | Git, GitHub |
+| Deployment | Streamlit Community Cloud |
+
+## 📊 Gold Price Calculation
+
+The application converts international gold prices into indicative Indian Rupee values.
+
+**24K Gold Price (INR per gram):**
+
+`Gold USD per troy ounce × USD/INR ÷ 31.1034768`
+
+**22K Gold:**
+
+`24K Gold Price × 22/24`
+
+**18K Gold:**
+
+`24K Gold Price × 18/24`
+
+These calculations estimate metal value and do not represent verified retail jewellery prices.
+
+## 🤖 Machine Learning Models
+
+The project includes regression algorithms for gold price forecasting:
+
+- Linear Regression
+- Decision Tree Regressor
+- Random Forest Regressor
+- Gradient Boosting Regressor
+- XGBoost Regressor (where available)
+
+Model performance is evaluated using:
+
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- R² Score
+
+## 📁 Project Structure
 
 ```text
-Gold_Rate_AI_Project/
+Gold-Rate-AI-India/
+│
 ├── app.py
 ├── requirements.txt
 ├── README.md
-├── .env.example
 ├── .gitignore
+│
 ├── data/
-├── models/
+│   └── eda_charts/
+│
 └── src/
     ├── __init__.py
-    ├── data_collection.py
-    ├── preprocessing.py
-    ├── analysis.py
-    ├── prediction.py
     ├── ai_chatbot.py
-    └── eda.py
+    ├── analysis.py
+    ├── data_collection.py
+    ├── eda.py
+    ├── next_day_prediction.py
+    ├── prediction.py
+    └── preprocessing.py
 ```
 
-## 7. How the conversion works
+## ⚙️ Installation and Setup
 
-- 1 troy ounce = 31.1034768 grams
-- 24K INR/gram = gold USD/troy ounce × USD/INR ÷ 31.1034768
-- 22K estimate = 24K × 22/24
-- 18K estimate = 24K × 18/24
+### Step 1: Clone the repository
 
-## 8. Troubleshooting
+```bash
+git clone https://github.com/GaddeRamesh5236/Gold-Rate-AI-India.git
+```
 
-- **`streamlit` command not found:** use `python -m streamlit run app.py`.
-- **No market data:** check internet access, Yahoo Finance availability and try another historical period.
-- **Gemini import/API issue:** update packages with `pip install --upgrade google-genai`; verify your key and model name.
-- **Model training error:** choose at least one year of data so lag and rolling features have enough observations.
-- **XGBoost unavailable:** the project can still train the other four models if XGBoost is not installed.
+### Step 2: Open the project directory
 
-## 9. Deployment note
+```bash
+cd Gold-Rate-AI-India
+```
 
-For Streamlit Community Cloud, push the project to a GitHub repository and set `GEMINI_API_KEY` in the app's Secrets section if you want the Gemini assistant. Do not upload your `.env` file or API key to GitHub.
+### Step 3: Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### Step 4: Activate the environment
+
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+### Step 5: Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 6: Configure Gemini API
+
+Create a `.env` file in the project root directory.
+
+```env
+GEMINI_API_KEY=your_actual_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+Never upload your `.env` file or API key to GitHub.
+
+### Step 7: Run the application
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the local application:
+
+`http://localhost:8501`
+
+## 🌐 Deployment
+
+This application is deployed using Streamlit Community Cloud.
+
+**Live Project:** https://gold-rate-ai-india.streamlit.app/
+
+## ⚠️ Important Disclaimer
+
+- Gold values are indicative market-derived estimates.
+- Yahoo Finance data may be delayed or temporarily unavailable.
+- Rates exclude GST, making charges, local premiums and jeweller margins.
+- Machine Learning forecasts are experimental and are not guaranteed to predict future prices accurately.
+- This project is developed for educational and analytical purposes, not personalized investment advice.
+
+## 🎯 Project Objectives
+
+- Develop an end-to-end Data Science application.
+- Understand financial market data collection.
+- Perform data cleaning and exploratory data analysis.
+- Apply Machine Learning regression algorithms.
+- Build interactive dashboards using Streamlit.
+- Integrate Generative AI using Google Gemini.
+- Deploy a real-world Python application.
+
+## 👨‍💻 Developer
+
+**Gadde Ramesh**
+
+B.Tech – Computer Science and Engineering
+
+**Technical Interests:**
+- Python Programming
+- Data Analytics
+- Data Science
+- Machine Learning
+- Generative AI
+- Data Visualization
+
+**GitHub:** https://github.com/GaddeRamesh5236
+
+---
+
+⭐ If you find this project interesting, consider starring the repository!
+
+**Thank you for visiting Gold Rate AI – India!**
